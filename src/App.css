@@ -1,0 +1,343 @@
+:root {
+  --crema:       #f2e8d9;
+  --crema-oscura:#e8d9c4;
+  --cafe:        #3b1f0e;
+  --cafe-medio:  #7a4a2a;
+  --cafe-claro:  #b07d56;
+  --dorado:      #c9935a;
+  --blanco:      #fdf8f2;
+  --texto:       #3b1f0e;
+  --texto-suave: #7a5c44;
+  --sombra:      rgba(59, 31, 14, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: var(--crema);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+
+#root > div,
+.app-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  text-align: center;
+}
+
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--cafe);
+  margin-bottom: 0.4rem;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--dorado);
+  margin: 0.6rem auto 0;
+  border-radius: 2px;
+}
+
+
+.stats {
+  margin: 1.4rem 0 2rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.stats p {
+  margin: 0.2rem 0;
+}
+
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  justify-content: center;
+  align-items: center;
+  background: var(--blanco);
+  border: 1px solid var(--crema-oscura);
+  border-radius: 14px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 4px 18px var(--sombra);
+}
+
+form input,
+form select {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  padding: 0.65rem 1rem;
+  border: 1.5px solid var(--crema-oscura);
+  border-radius: 8px;
+  background: var(--crema);
+  color: var(--texto);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  flex: 1 1 140px;
+}
+
+form input:focus,
+form select:focus {
+  border-color: var(--dorado);
+  box-shadow: 0 0 0 3px rgba(201, 147, 90, 0.18);
+}
+
+form input::placeholder {
+  color: var(--cafe-claro);
+  opacity: 0.7;
+}
+
+form select {
+  cursor: pointer;
+  flex: 0 1 120px;
+}
+
+
+form button[type="submit"] {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  padding: 0.65rem 1.5rem;
+  background: var(--cafe);
+  color: var(--crema);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  flex: 0 0 auto;
+}
+
+form button[type="submit"]:hover {
+  background: var(--cafe-medio);
+  transform: translateY(-1px);
+}
+
+form button[type="button"] {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  padding: 0.65rem 1.1rem;
+  background: transparent;
+  color: var(--cafe-claro);
+  border: 1.5px solid var(--cafe-claro);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex: 0 0 auto;
+}
+
+form button[type="button"]:hover {
+  background: var(--crema-oscura);
+}
+
+
+input[type="text"]:not(form input) {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.1rem;
+  border: 1.5px solid var(--crema-oscura);
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--texto);
+  outline: none;
+  width: 220px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:not(form input):focus {
+  border-color: var(--dorado);
+  box-shadow: 0 0 0 3px rgba(201, 147, 90, 0.18);
+}
+
+input[type="text"]:not(form input)::placeholder {
+  color: var(--cafe-claro);
+  opacity: 0.7;
+}
+
+
+.filtros,
+div > button:not(form button):not(.card button) {
+  display: inline-block;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.1rem;
+  margin: 0.3rem 0.2rem;
+  background: var(--cafe);
+  color: var(--crema);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+div > button:not(form button):not(.card button):hover {
+  background: var(--cafe-medio);
+  transform: translateY(-1px);
+}
+
+
+.search-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+
+.card {
+  background: var(--blanco);
+  border: 1.5px solid var(--crema-oscura);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(59, 31, 14, 0.18);
+}
+
+.card-body {
+  padding: 1.4rem 1.5rem 1.2rem;
+}
+
+.card-body h3 {
+  font-family: 'Playfair Display';
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #3b1f0e;
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+
+.card-body p {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+  font-style: arial;
+  text-align: center;
+  margin-bottom: 0.4rem;
+  line-height: 1.5;
+}
+
+.card-body .precio {
+  font-family: Arial, Helvetica, sans-serif;
+  font-style: normal;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #c0603a;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+.card-body .categoria {
+  display: block;
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cafe-medio);
+  background: var(--crema);
+  border: 1px solid var(--crema-oscura);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  margin: 0.2rem auto 0.8rem;
+  text-align: center;
+}
+
+
+.card-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 0.6rem;
+}
+
+.card-actions button {
+  font-family: 'arial', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  padding: 0.45rem 1.1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.card-actions button:first-child {
+  background: var(--cafe);
+  color: var(--crema);
+}
+
+.card-actions button:first-child:hover {
+  background: var(--cafe-medio);
+}
+
+
+.card-actions button:last-child {
+  background: transparent;
+  color: var(--cafe-claro);
+  border: 1.5px solid var(--cafe-claro);
+}
+
+.card-actions button:last-child:hover {
+  background: #fce8d8;
+  border-color: #c0603a;
+  color: #c0603a;
+}
+
+
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  form input,
+  form select {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  input[type="text"]:not(form input) {
+    width: 100%;
+  }
+}
